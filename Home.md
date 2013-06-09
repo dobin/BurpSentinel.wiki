@@ -1,1 +1,17 @@
-Welcome to the BurpSentinel wiki!
+# Burp - Sentinel Plugin
+
+How-To
+
+## Features
+
+Big Features:
+* Automated XSS/SQL Detection
+* Self-Defined Attack Lists
+* Session Definition
+* Categorizer
+* Generate Report
+
+UI Features:
+* Beautify
+* Diff
+* Link
