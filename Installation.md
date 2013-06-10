@@ -1,6 +1,6 @@
 # Overview
 
-Use the following link to download current binaries:
+Use the following link to download current binaries:  
 [Download Link](https://github.com/dobin/BurpSentinel/tree/master/bin)
 
 # Installation Burp Plugin
