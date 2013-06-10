@@ -1,6 +1,7 @@
 # Burp - Sentinel Plugin
 
-How-To
+* [Installation](https://github.com/dobin/BurpSentinel/wiki/Installation)
+* How-To
 
 ## Features
 
