@@ -10,3 +10,5 @@ Use a current version of burp (>=1.5.04)
 2. Store it somewhere on the harddisk  
 3. Add it to burp with the extender:  
 
+[[install-1.png]]
+[[pictures/install-1.png]]
