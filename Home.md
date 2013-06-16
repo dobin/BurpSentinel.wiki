@@ -1,7 +1,7 @@
 # Burp - Sentinel Plugin
 
-* [[Installation]]
-* How-To
+* [[Installation]] - How to install Burp Sentinel Plugin
+* [[How-To]] - How to use Burp Sentinel Plugin
 
 ## Features
 
