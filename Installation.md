@@ -8,7 +8,10 @@ Use the following link to download current binaries:
 Use a current version of burp (>=1.5.04)  
 1. Download [BurpPlugin-full.jar](https://raw.github.com/dobin/BurpSentinel/master/bin/BurpPlugin-full.jar)  
 2. Store it somewhere on the harddisk  
-3. Add it to burp with the extender:  
+3. Add it to burp with the extender
 
-[[install-1.png]]
+Adding the plugin:
 [[pictures/install-1.png]]
+
+Result:
+[[pictures/install-2.png]]
