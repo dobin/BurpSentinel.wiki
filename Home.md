@@ -11,6 +11,7 @@ Big Features:
 * [[Sessions]] Session Definition
 * [[Categorizer]] Categorizer
 * [[Reporter]] Generate Report
+* [[FirefoxAddon]] Firefox Addon
 
 UI Features:
 * Beautify
