@@ -6,13 +6,13 @@
 ## Features
 
 Big Features:
-* Automated XSS/SQL Detection
-* Self-Defined Attack Lists
-* Session Definition
-* Categorizer
-* Generate Report
+* [[AutomatedDetection]] Automated XSS/SQL Detection
+* [[AttackLists]] Self-Defined Attack Lists
+* [[Sessions]] Session Definition
+* [[Categorizer]] Categorizer
+* [[Reporter]] Generate Report
 
 UI Features:
 * Beautify
-* Diff
-* Link
+* [[UI-Diff]] Diff
+* [[UI-Link]] Link
