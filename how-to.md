@@ -5,3 +5,9 @@ Send a request to sentinel:
 
 Result:
 [[pictures/howto-2.png]]
+
+Attack:
+[[pictures/howto-3.png]]
+
+Compare:
+[[pictures/howto-4.png]]
