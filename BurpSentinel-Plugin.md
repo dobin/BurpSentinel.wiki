@@ -1,4 +1,7 @@
-# Burp - Sentinel Plugin
+
+A plugin for Burp Intercepting Proxy, to aid and easy the identification of vulnerabilities in web applications.
+
+## Intro
 
 * [[Installation]] - How to install Burp Sentinel Plugin
 * [[How-To]] - How to use Burp Sentinel Plugin
