@@ -1,4 +1,4 @@
-A plugin for Burp Intercepting Proxy, to aid and easy the identification of vulnerabilities in web applications.
+A plugin for Burp Intercepting Proxy, to aid and ease the identification of vulnerabilities in web applications.
 
 ## Intro
 
