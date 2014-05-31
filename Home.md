@@ -4,6 +4,10 @@ Searching for vulnerabilities in web applications can be a tedious task. Most of
 
 To use it, just send a suspicious HTTP request from BURP proxy to Sentinel. Then the user is able to select certain attack patterns for selected parameters (say, XSS attacks for parameter "id"). Sentinel will issue several requests, with the attack patterns inserted. It will also help find suspicious behaviour and pattern in the accompaining HTTP responses (for example, identify decoded HTML magic chars).
 
+## Screenshot
+
+[[pictures/sentinel-main.png]]
+
 
 ## Intro
 
