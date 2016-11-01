@@ -12,7 +12,7 @@ To use it, just send a suspicious HTTP request from BURP proxy to Sentinel. Then
 ## Intro
 
 * [[Installation]] - How to install Burp Sentinel Plugin
-* [[How-To]] - How to use Burp Sentinel Plugin
+* [[BurpSentinel---HowTo-and-introduction]] - How to use Burp Sentinel Plugin
 
 ## Features
 
