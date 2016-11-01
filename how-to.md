@@ -6,49 +6,48 @@
 Select a HTTP request which you want to attack.
 
 This request should:
-* have attackable parameters
-* be idempotent (sending it multiple times should have the same result)
+* have **attackable parameters** (GET, POST, COOKIE, PATH)
+* be **idempotent** (sending it multiple times should have the same result)
+* is an **original request** (as sent by the web application itself, like a virgin. It should not contain attack artifacts, like XSS/SQL attacks)
 
-Send to Sentinel:
+If the request is part of a multi-step process, it may be better to test manually (via intercepter). BurpSentinel really requires an HTTP request which will generate the same (or super similar) result every time its being sent.
+
+Just click the right mouse button on a HTTP request, and click "Send to Sentinel":
 [[pictures/howto-1.png]]
 
-Result: The request is sent to Sentinel:
+Result: The request appears in the Sentinel tab:
 
 [[pictures/sentinel-tut-result1.png]]
 
+### Sentinel UI Overview
 
 The Sentinel windows is split into three panels:
 * Top: All requests which have been sent to Sentinel
 * Left: The original request (which has been sent to Sentinel), and possible attack options
 * Right: The performed attacks (and their HTTP responses)
 
+Sentinel's basic design principle consists of comparing the HTTP responses of attacks, with the HTTP responses of the original request. 
+
 [[pictures/sentinel-tut-overview.png]]
 
 ## Attack the request
 
-Click on the parameter which should be attacked. 
+Click on the parameter which should be attacked (Checkbox "Attack"), and then "Go". The original HTTP request will be attacked, and the result shown in the panel on the right side. 
 
 It is possible to attack:
 * GET parameter
 * POST parameter
 * Cookies
-* PATH elements
+* PATH elements (for REST applications)
 
 [[pictures/sentinel-tut-attackrequest.png]]
 
-
 When the attack is finished, we have a list of HTTP requests which have been sent by the attack. Select each of the attack to see the corresponding HTTP request and response.
 
-First attack request:
 [[pictures/sentinel-tut-attack1.png]]
 
-Second attack request:
-[[pictures/sentinel-tut-attack2.png]]
+Now there are a lot of HTTP requests and responses, but how to identify vulnerabilities? I'll discuss this in the next sections. 
 
-Now there are a lot of HTTP requests and responses, but how to identify vulnerabilities? 
-
-
-## Attack: Original
 
 ## Attack: XSS
 
@@ -58,6 +57,8 @@ The XSS attacks will send typical XSS injections, like:
 * `<p>"`
 * `'"[space]=`
 
+These attack payloads should include all necessary characters to check if the web application is performing a correct output encoding. 
+
 It will also prepend an unique identifier, like this:
 * `Xss[a-Z][a-Z]`
 
@@ -65,8 +66,8 @@ And append it to the original request, like this:
 * `OriginalTextXssaf<p>"`
 
 Sentinel will automatically detect if the unique identifier is appearing in the HTTP response (e.g. `Xssag`). It will also identify if a specific attack resulted in an XSS:
-* Attack: `Xss%3Cp%3E%22`
-* Detect: `Xss<p>"`
+* Attack: `Xssab%3Cp%3E%22`
+* Detect: `Xssab` and `Xssab<p>"`
 
 ### XSS: Attack examples
 
@@ -74,11 +75,15 @@ In the following screenshot, I attacked an application vulnerable to reflected X
 
 [[pictures/sentinel-tut-attack-xss-1.png]]
 
-With the arrow up/down buttons, its possible to iterate through all occurences of the unique identifier in the selected HTTP response.
+With the arrow up/down buttons, its possible to iterate through all occurences of the unique identifier (`Xss`) in the selected HTTP response. In this case, the decoded attack payload of `Xssab%3Cp%3E%22`, namely `Xssab<p>"`, has been found in the HTTP response. Seems like the web application is vulnerable to XSS! But further investigations are needed by the tester to check the exploitability. Sentinel will only aid in detection of vulnerabilities, not exploitation. 
 
 Additionally, it is also possible to just see the difference between the original- and attack request (unified diff):
 
 [[pictures/sentinel-tut-attack-xss-2.png]]
+
+The unified diff view will create a standard `diff` between the original request (on the left side of BurpSentinel tab), and the attack request's response. With this its pretty easy to identify XSS's and other changes. 
+
+
 
 ### XSS: analysis methodology
 
