@@ -48,6 +48,15 @@ When the attack is finished, we have a list of HTTP requests which have been sen
 
 Now there are a lot of HTTP requests and responses, but how to identify vulnerabilities? I'll discuss this in the next sections. 
 
+The attacks can be selected with the button "Attack Selection":
+[[pictures/sentinel-tut-overview-2.png]]
+
+Sentinel has several attack payloads:
+* XSS
+* SQL (simple)
+* SQLE (enhanced)
+
+I'll discuss the attack payloads in the following chapters, and also give an explanation of how to use them. 
 
 ## Attack: XSS
 
@@ -116,7 +125,7 @@ The BREAK request already made the web application to generate an SQL error mess
 
 #### SQL1: What to look for
 
-If an SQL error message is identified in the HTTP response, Sentinel will notify the user in the Result and Info column. 
+If an SQL error message is identified in the HTTP response, Sentinel will notify the user in the Result and Info column. Simple and easy. 
 
 
 ### SQL2: Half-blind XSS
@@ -150,8 +159,11 @@ It appears that these two requests produce the identical result:
 * `root`
 * `r' || 'oot`
 
-Which is a very strong indicator for an SQL injection. Time to test it manually, or with SQLmap!
+Which is a very strong indicator for an SQL injection. Time to test it manually, or with SQLmap, intruder or by yourself!
 
 
+#### SQL2: What to look for
+
+Keep an eye out for the length and #tags in the responses. Check the responses with the same size as the original request, this is a good indicator for SQL injection. What input's give an error message? Why? Is it consistent with other requests? 
 
 
